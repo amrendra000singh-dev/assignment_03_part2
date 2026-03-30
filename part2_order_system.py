@@ -1,4 +1,4 @@
-mport copy
+import copy
 
 menu = {
     "Paneer Tikka":   {"category": "Starters",  "price": 180.0, "available": True},
