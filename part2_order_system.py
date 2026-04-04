@@ -16,7 +16,7 @@ menu = {
 categories = ["Starters", "Mains", "Desserts"]
 
 for category in categories:
-    print(f"\n===== {category} =====")
+
     for item_name, details in menu.items():
         if details["category"] == category:
             availability = "[Available]" if details["available"] else "[Unavailable]"
@@ -100,16 +100,14 @@ print_cart(cart)
 subtotal = sum(entry["quantity"] * entry["price"] for entry in cart)
 gst = round(subtotal * 0.05, 2)
 total_payable = round(subtotal + gst, 2)
-
-print("========== Order Summary ==========\n")
+Find below order summary///////////
 for entry in cart:
     item_total = entry["quantity"] * entry["price"]
     print(f"{entry['item']:<16} x{entry['quantity']}   ₹{item_total:.2f}")
-print("------------------------------------")
 print(f"Subtotal:                ₹{subtotal:.2f}")
 print(f"GST (5%):                ₹{gst:.2f}")
 print(f"Total Payable:           ₹{total_payable:.2f}")
-print("====================================")
+
 
 inventory = {
     "Paneer Tikka":   {"stock": 10, "reorder_level": 3},
@@ -126,7 +124,7 @@ inventory = {
 
 inventory_backup = copy.deepcopy(inventory)
 
-print("\n--- Inventory Deep Copy Test ---")
+////////INVENTORY DEEP COPY TEST......///////
 inventory["Paneer Tikka"]["stock"] = 7
 print(f"Modified inventory Paneer Tikka stock: {inventory['Paneer Tikka']['stock']}")
 print(f"Backup inventory Paneer Tikka stock:   {inventory_backup['Paneer Tikka']['stock']}")
@@ -134,7 +132,7 @@ print(f"Backup inventory Paneer Tikka stock:   {inventory_backup['Paneer Tikka']
 inventory = copy.deepcopy(inventory_backup)
 print("Inventory restored from backup.")
 
-print("\n--- Order Fulfillment ---")
+######Order Fulfillment.#########....
 for entry in cart:
     item_name = entry["item"]
     ordered_qty = entry["quantity"]
@@ -152,7 +150,7 @@ for entry in cart:
     else:
         print(f"Fulfilled {deduction} of '{item_name}'.")
 
-print("\n--- Reorder Alerts ---")
+######## Reorder Alerts########.........
 for item_name, details in inventory.items():
     if details["stock"] <= details["reorder_level"]:
         print(f"⚠ Reorder Alert: {item_name} — Only {details['stock']} unit(s) left (reorder level: {details['reorder_level']})")
@@ -186,7 +184,7 @@ sales_log = {
     ],
 }
 
-print("\n--- Daily Sales Log Analysis ---")
+#####Daily Sales Log Analysis#####
 
 def revenue_per_day(log):
     return {date: sum(order["total"] for order in orders) for date, orders in log.items()}
@@ -211,7 +209,7 @@ sales_log["2025-01-05"] = [
     {"order_id": 12, "items": ["Paneer Tikka", "Rasgulla"],                     "total": 260.0},
 ]
 
-print("\n--- Updated Daily Revenue ---")
+ Updated Daily Revenue.......
 revenue_by_day = revenue_per_day(sales_log)
 for date, revenue in revenue_by_day.items():
     print(f"{date}: ₹{revenue:.2f}")
@@ -219,7 +217,7 @@ for date, revenue in revenue_by_day.items():
 best_day = max(revenue_by_day.items(), key=lambda item: item[1])
 print(f"Best-selling day: {best_day[0]} (₹{best_day[1]:.2f})")
 
-print("\n--- All Orders ---")
+All Orders.......
 all_orders = []
 for date, orders in sales_log.items():
     for order in orders:
